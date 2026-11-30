@@ -561,7 +561,7 @@
     <div class="pos-breakdown" id="pos-breakdown"></div>
 
     <div id="cert-box" class="cert-box hidden">
-      <div><strong>线下实验准入达标凭证（请截图发给主试）</strong></div>
+      <div><strong>线下实验准入达标凭证（请截图并下载 CSV 一并发给主试）</strong></div>
       <div>被试：<span id="cert-user"></span></div>
       <div>达标轮次：第 <span id="cert-round"></span> 轮 ｜ 正确率：<span id="cert-acc"></span> ｜ 平均 RT：<span id="cert-rt"></span></div>
       <div>完成时间：<span id="cert-time"></span></div>
@@ -881,7 +881,7 @@ function finishRound() {
   banner.className = 'status-banner ' + (passed ? 'pass' : 'fail');
   if (passed) {
     $('status-title').textContent = `恭喜达标！（第 ${state.round} 轮）`;
-    $('status-desc').textContent = '您的正确率已达到 90% 及以上，满足参与后续实验的要求。请截图发给主试预约线下实验。';
+    $('status-desc').textContent = '您的正确率已达到 90% 及以上，满足参与后续实验的要求。请点击下方「下载测试数据 (CSV)」，并将【达标截图 + CSV 文件】一并发送给主试预约线下实验。';
   } else {
     const gap = Math.max(1, passNeed - correctCount);
     $('status-title').textContent = `本轮尚未达标（第 ${state.round} 轮）`;
@@ -911,11 +911,13 @@ function finishRound() {
     $('cert-time').textContent = summary.timeStr;
     $('btn-retry').textContent = '再测一轮（可选）';
     $('btn-retry').classList.remove('btn-primary');
-    $('btn-finish').classList.add('btn-primary');
+    $('btn-download').classList.add('btn-primary');
+    $('btn-finish').classList.remove('btn-primary');
   } else {
     $('cert-box').classList.add('hidden');
     $('btn-retry').textContent = `继续第 ${state.round + 1} 轮测试`;
     $('btn-retry').classList.add('btn-primary');
+    $('btn-download').classList.remove('btn-primary');
     $('btn-finish').classList.remove('btn-primary');
   }
 
